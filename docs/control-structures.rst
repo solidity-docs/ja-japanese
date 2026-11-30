@@ -37,7 +37,7 @@ Solidityは、 ``try``/``catch`` 文の形での例外処理もサポートし�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.22 <0.9.0;
+    pragma solidity >=0.4.22 <0.10.0;
 
     // これは警告を通知します。
     contract C {
@@ -78,7 +78,7 @@ Solidityは、 ``try``/``catch`` 文の形での例外処理もサポートし�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.2 <0.9.0;
+    pragma solidity >=0.6.2 <0.10.0;
 
     contract InfoFeed {
         function info() public payable returns (uint ret) { return 42; }
@@ -177,7 +177,7 @@ Solidityは、 ``try``/``catch`` 文の形での例外処理もサポートし�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract C {
         mapping(uint => uint) data;
@@ -207,7 +207,7 @@ Solidityは、 ``try``/``catch`` 文の形での例外処理もサポートし�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.22 <0.9.0;
+    pragma solidity >=0.4.22 <0.10.0;
 
     contract C {
         // 省略されたパラメータ名
@@ -229,7 +229,7 @@ Solidityは、 ``try``/``catch`` 文の形での例外処理もサポートし�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
     contract D {
         uint public x;
         constructor(uint a) payable {
@@ -278,7 +278,7 @@ Solidityは、 ``try``/``catch`` 文の形での例外処理もサポートし�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
     contract D {
         uint public x;
         constructor(uint a) {
@@ -320,8 +320,15 @@ Solidityは、 ``try``/``catch`` 文の形での例外処理もサポートし�
     しかし、新しく作成されたコントラクトは、作成時のバイトコードが同じであっても、デプロイ時のバイトコードが異なる可能性があります（そうしないとアドレスが変わってしまうため、これは必須条件です）。
     これは、コンストラクタが2つの作成の間に変更された可能性のある外部状態を照会し、それを格納する前にデプロイされたバイトコードに組み込むことができるという事実によるものです。
 
+<<<<<<< HEAD
 式の評価順序
 ============
+=======
+.. _order-of-evaluation:
+
+Order of Evaluation of Expressions
+==================================
+>>>>>>> english/develop
 
 .. The evaluation order of expressions is not specified (more formally, the order
 .. in which the children of one node in the expression tree are evaluated is not
@@ -339,7 +346,14 @@ Solidityは、 ``try``/``catch`` 文の形での例外処理もサポートし�
 
 .. index:: ! assignment;destructuring
 
+<<<<<<< HEAD
 .. Destructuring Assignments and Returning Multiple Values
+=======
+.. _destructuring-assignments:
+
+Destructuring Assignments and Returning Multiple Values
+-------------------------------------------------------
+>>>>>>> english/develop
 
 代入のデストラクティングと複数の値のリターン
 --------------------------------------------
@@ -354,7 +368,7 @@ Solidityは内部的にタプル型を許可しています。
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.5.0 <0.9.0;
+    pragma solidity >=0.5.0 <0.10.0;
 
     contract C {
         uint index;
@@ -407,7 +421,7 @@ Solidityは内部的にタプル型を許可しています。
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.22 <0.9.0;
+    pragma solidity >=0.4.22 <0.10.0;
 
     contract C {
         uint[20] x;
@@ -471,7 +485,7 @@ Solidityのスコーピングは、C99（および他の多くの言語）で広
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.5.0 <0.9.0;
+    pragma solidity >=0.5.0 <0.10.0;
     contract C {
         function minimalScoping() pure public {
             {
@@ -496,8 +510,13 @@ C99のスコープルールの特別な例として、以下では、 ``x`` へ�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
+<<<<<<< HEAD
     pragma solidity >=0.5.0 <0.9.0;
     // これは警告を報告します
+=======
+    pragma solidity >=0.5.0 <0.10.0;
+    // This will report a warning
+>>>>>>> english/develop
     contract C {
         function f() pure public returns (uint) {
             uint x = 1;
@@ -518,8 +537,13 @@ C99のスコープルールの特別な例として、以下では、 ``x`` へ�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
+<<<<<<< HEAD
     pragma solidity >=0.5.0 <0.9.0;
     // これはコンパイルできません
+=======
+    pragma solidity >=0.5.0 <0.10.0;
+    // This will not compile
+>>>>>>> english/develop
     contract C {
         function f() pure public returns (uint) {
             x = 2;
@@ -549,7 +573,7 @@ Solidity 0.8.0以降、すべての算術演算はデフォルトでオーバー
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.0;
+    pragma solidity >=0.8.0 <0.10.0;
     contract C {
         function f(uint a, uint b) pure public returns (uint) {
             // この引き算はアンダーフローでラップされます
@@ -787,14 +811,21 @@ You can optionally provide a message string or a custom error to ``require``, bu
     :force:
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.5.0 <0.9.0;
+    pragma solidity >=0.6.2 <0.10.0;
 
     contract Sharer {
         function sendHalf(address payable addr) public payable returns (uint balance) {
             require(msg.value % 2 == 0, "Even value required.");
             uint balanceBeforeTransfer = address(this).balance;
+<<<<<<< HEAD
             addr.transfer(msg.value / 2);
             // transferに失敗すると例外がスローされ、ここにコールバックすることはできないので、半分のEtherを送金せず保持する方法はないはずです。
+=======
+            (bool success, ) = addr.call{value: msg.value / 2}("");
+            require(success);
+            // Since require will stop execution and revert if success is false,
+            // there should be no way for us to still have half of the Ether.
+>>>>>>> english/develop
             assert(address(this).balance == balanceBeforeTransfer - msg.value / 2);
             return address(this).balance;
         }
@@ -859,7 +890,7 @@ You can optionally provide a message string or a custom error to ``require``, bu
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.4;
+    pragma solidity >=0.8.4 <0.10.0;
 
     contract VendingMachine {
         address owner;
@@ -878,7 +909,8 @@ You can optionally provide a message string or a custom error to ``require``, bu
             if (msg.sender != owner)
                 revert Unauthorized();
 
-            payable(msg.sender).transfer(address(this).balance);
+            (bool success, ) = payable(msg.sender).call{value: address(this).balance}("");
+            require(success);
         }
     }
 
@@ -1031,9 +1063,20 @@ Solidityでは、エラーの種類に応じて様々な種類のキャッチブ
 ..     The caller always retains at least 1/64th of the gas in a call and thus even if the called contract goes out of gas, the caller still has some gas left.
 
 .. note::
+<<<<<<< HEAD
 
     失敗したコールの原因はさまざまです。
     エラーメッセージが呼び出されたコントラクトから直接来ていると思わないでください。
     エラーはコールチェーンのより深いところで発生し、呼び出されたコントラクトがそれをフォワードしただけかもしれません。
     また、意図的なエラー状態ではなく、ガス欠状態が原因である可能性もあります。
     コール側は常に1/64以上のガスを保持しているため、コールされたコントラクトがガス欠になっても、コール側にはガスが残っています。
+=======
+    The reason behind a failed call can be manifold. Do not assume that
+    the error message is coming directly from the called contract:
+    The error might have happened deeper down in the call chain and the
+    called contract just forwarded it. Also, it could be due to an
+    out-of-gas situation and not a deliberate error condition:
+    The caller always retains at least 1/64th of the gas in a call and thus
+    even if the called contract goes out of gas, the caller still
+    has some gas left.
+>>>>>>> english/develop

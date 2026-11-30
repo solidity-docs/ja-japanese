@@ -68,12 +68,13 @@ pragmaディレクティブは、常にソースファイルに局所的に適�
   コンパイラに対して、そのバージョンがpragmaで要求されているものと一致するかどうかをチェックするように指示するだけです。
   一致しない場合、コンパイラはエラーを発行します。
 
-.. index:: ! ABI coder, ! pragma; abicoder, pragma; ABIEncoderV2
+.. index:: ! ABI coder, ! pragma; abicoder
 .. _abi_coder:
 
 ABIコーダーpragma
 -----------------
 
+<<<<<<< HEAD
 ``pragma abicoder v1`` または ``pragma abicoder v2`` を使用すると、ABIエンコーダおよびデコーダの2つの実装を選択できます。
 
 .. Apart from supporting more types, it involves more extensive validation and safety checks, which may result in higher gas costs, but also heightened security.
@@ -100,6 +101,21 @@ Solidity 0.6.0の時点では非実験的とみなされ、Solidity 0.8.0から�
 .. note::
 
   Solidity 0.7.4までは、 ``pragma experimental ABIEncoderV2`` を使用してABIコーダーv2を選択できましたが、coder v1がデフォルトであるため、明示的に選択できませんでした。
+=======
+The ABI coder pragma selects the implementation of the ABI encoder and decoder.
+ABI coder v2 is the only available implementation and is always enabled,
+which means that ``pragma abicoder v2;`` is accepted but has no effect.
+
+ABI coder v2 is able to encode and decode arbitrarily nested arrays and structs.
+It is considered non-experimental as of Solidity 0.6.0 and has been enabled by default
+since Solidity 0.8.0.
+
+.. note::
+  The old ABI coder (v1) was removed in Solidity 0.9.0 and ``pragma abicoder v1;`` is no longer accepted.
+  Compared to it, ABI coder v2 supports more types and involves more extensive
+  validation and safety checks, which may result in higher gas costs, but also heightened
+  security.
+>>>>>>> english/develop
 
 .. index:: ! pragma; experimental
 .. _experimental_pragma:
@@ -107,6 +123,7 @@ Solidity 0.6.0の時点では非実験的とみなされ、Solidity 0.8.0から�
 実験的pragma
 ------------
 
+<<<<<<< HEAD
 2つ目のpragmaは、実験的pragmaです。
 これは、デフォルトではまだ有効になっていないコンパイラや言語の機能を有効にするために使用できます。
 現在、以下の実験的pragmaがサポートされています。
@@ -132,6 +149,10 @@ SMTソルバーがローカルにインストールされていて、ブラウ�
 ``pragma experimental SMTChecker;`` を使用する場合は、SMTソルバーへの問い合わせによって得られる追加の :ref:`safety warnings<formal_verification>` を取得します。
 このコンポーネントは、Solidity言語のすべての機能をサポートしておらず、多くの警告を出力する可能性があります。
 サポートされていない機能が報告された場合、解析が完全にはうまくいかない可能性があります。
+=======
+The second pragma is the experimental pragma. It can be used to enable
+features of the compiler or language that are not yet enabled by default.
+>>>>>>> english/develop
 
 .. index:: source file, ! import, module, source unit
 
