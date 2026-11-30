@@ -14,6 +14,7 @@ SMTCheckerと形式検証
 形式検証は、「何をしたか（仕様）」と「どのようにしたか（実際の実装）」の違いを理解するためのものでしかないことに注意してください。
 仕様が望んだものになっているかどうか、意図しない挙動を見逃していないかどうかをチェックする必要は依然としてあります。
 
+<<<<<<< HEAD
 .. Solidity implements a formal verification approach based on `SMT (Satisfiability Modulo Theories) <https://en.wikipedia.org/wiki/Satisfiability_modulo_theories>`_ and `Horn <https://en.wikipedia.org/wiki/Horn-satisfiability>`_ solving.
 .. The SMTChecker module automatically tries to prove that the code satisfies the specification given by ``require`` and ``assert`` statements.
 
@@ -22,11 +23,22 @@ SMTCheckerモジュールは、 ``require`` 文と ``assert`` 文で与えられ
 つまり、 ``require`` 文を仮定とみなし、 ``assert`` 文の中の条件が常に真であることを証明しようとします。
 アサーションの失敗が発見された場合、アサーションがどのように破られるかを示す反例がユーザーに与えられます。
 SMTCheckerがあるプロパティに対して警告を出さない場合、そのプロパティは安全であることを意味します。
+=======
+- Arithmetic underflow and overflow.
+- Division by zero.
+- Popping an empty array.
+- Out of bounds index access.
+- Insufficient funds for a transfer.
+
+All the targets above are automatically checked by default if SMTChecker is
+enabled, except underflow and overflow for Solidity >=0.8.7.
+>>>>>>> english/develop
 
 .. The other verification targets that the SMTChecker checks at compile time are:
 
 SMTCheckerがコンパイル時にチェックするその他の検証対象は以下の通りです。
 
+<<<<<<< HEAD
 .. - Trivial conditions and unreachable code.
 
 - 算術演算のアンダーフローとオーバーフロー。
@@ -83,6 +95,10 @@ SMTCheckerを有効にするには、デフォルトではエンジン無しと�
 ..     Therefore, several properties might not be solved or might lead to false positives for large contracts.
 ..     Every proven property should be seen as an important achievement.
 ..     For advanced users, see :ref:`SMTChecker Tuning <smtchecker_options>` to learn a few options that might help proving more complex properties.
+=======
+To enable the SMTChecker, :ref:`select the CHC engine explicitly<smtchecker_engines>`.
+Selecting the engine enables the SMTChecker on all files.
+>>>>>>> english/develop
 
 .. note::
 
@@ -323,6 +339,7 @@ SMTCheckerはSolidity >=0.8.7ではデフォルトでアンダーフローとオ
 スマートコントラクトにおける一般的なプロパティの種類は、コントラクトの状態に関わるプロパティです。
 このようなプロパティについてアサーションを失敗させるには、複数のトランザクションが必要になる場合があります。
 
+<<<<<<< HEAD
 .. As an example, consider a 2D grid where both axis have coordinates in the range (-2^128, 2^128 - 1).
 .. Let us place a robot at position (0, 0). The robot can only move diagonally, one step at a time,
 .. and cannot move outside the grid. The robot's state machine can be represented by the smart contract
@@ -332,6 +349,12 @@ SMTCheckerはSolidity >=0.8.7ではデフォルトでアンダーフローとオ
 ここで、ロボットを(0, 0)の位置に置きます。
 ロボットは対角線上に1歩ずつしか移動できず、グリッドの外には出られません。
 このロボットのステートマシンは、以下のスマートコントラクトで表すことができます。
+=======
+As an example, consider a 2D grid where both axis have coordinates in the range (-2^127, 2^127 - 1).
+Let us place a robot at position (0, 0). The robot can only move diagonally, one step at a time,
+and cannot move outside the grid. The robot's state machine can be represented by the smart contract
+below.
+>>>>>>> english/develop
 
 .. code-block:: solidity
 
@@ -550,6 +573,7 @@ SMTCheckerがデフォルトの ``rlimit`` でコントラクトプロパティ�
 
 .. Verification Targets
 
+<<<<<<< HEAD
 検証ターゲット
 ==============
 
@@ -560,6 +584,40 @@ SMTCheckerがデフォルトの ``rlimit`` でコントラクトプロパティ�
 .. more verification targets, and an array of one or more targets as strings in
 .. the JSON input.
 .. The keywords that represent the targets are:
+=======
+The types of verification targets created by the SMTChecker can also be
+customized via the CLI option ``--model-checker-target <targets>`` or the JSON
+option ``settings.modelChecker.targets=<targets>``.
+In the CLI case, ``<targets>`` is a no-space-comma-separated list of one or
+more verification targets, and an array of one or more targets as strings in
+the JSON input.
+The keywords that represent the targets are:
+
+- Assertions: ``assert``.
+- Arithmetic underflow: ``underflow``.
+- Arithmetic overflow: ``overflow``.
+- Division by zero: ``divByZero``.
+- Popping an empty array: ``popEmptyArray``.
+- Out of bounds array/fixed bytes index access: ``outOfBounds``.
+- Insufficient funds for a transfer: ``balance``.
+- All of the above: ``default`` (CLI only).
+
+A common subset of targets might be, for example:
+``--model-checker-targets assert,overflow``.
+
+All targets are checked by default, except underflow and overflow for Solidity >=0.8.7.
+
+There is no precise heuristic on how and when to split verification targets,
+but it can be useful especially when dealing with large contracts.
+
+Proved Targets
+==============
+
+If there are any proved targets, the SMTChecker issues a single warning stating
+how many targets were proved. If the user wishes to see all the specific
+proved targets, the CLI option ``--model-checker-show-proved-safe`` and
+the JSON option ``settings.modelChecker.showProvedSafe = true`` can be used.
+>>>>>>> english/develop
 
 SMTCheckerによって作成される検証ターゲットの種類は、CLIオプション ``--model-checker-target <targets>`` またはJSONオプション ``settings.modelChecker.targets=<targets>`` によってカスタマイズすることもできます。
 CLIの場合、 ``<targets>`` は1つまたは複数の検証ターゲットのスペースなしコンマ区切りのリストで、JSON入力では1つまたは複数のターゲットを文字列として配列します。
@@ -975,6 +1033,7 @@ Natspecタグは、SMTCheckerに対して、これらの関数が抽象化され
 モデルチェックエンジン
 ======================
 
+<<<<<<< HEAD
 .. The SMTChecker module implements two different reasoning engines, a Bounded
 .. Model Checker (BMC) and a system of Constrained Horn Clauses (CHC).
 .. Both engines are currently under development, and have different characteristics.
@@ -1013,6 +1072,15 @@ BMCエンジンは、関数を単独で解析します。
 .. but it is also lightweight and should be able to quickly find small local bugs.
 
 上記のような特性から、BMCは誤検出を報告する傾向がありますが、軽量であるため、小さなローカルバグを素早く発見できるはずです。
+=======
+The SMTChecker module implements a reasoning engine based on Constrained Horn Clauses (CHC).
+CHC engine must be explicitly enabled via the CLI option ``--model-checker-engine=chc``
+or the JSON option ``settings.modelChecker.engine=chc``.
+
+.. note::
+  Prior to ``0.9``, SMTChecker supported a second engine, one based on Bounded Model Checking (BMC).
+  Since BMC was less powerful than CHC and prone to false positives, it was removed in version ``0.9``.
+>>>>>>> english/develop
 
 Constrained Horn Clauses (CHC)
 ------------------------------
@@ -1025,6 +1093,7 @@ Constrained Horn Clauses (CHC)
 .. by this engine. Internal function calls are supported, and external function
 .. calls assume the called code is unknown and can do anything.
 
+<<<<<<< HEAD
 コントラクトのコントロールフローグラフ（CFG）は、Horn節のシステムとしてモデル化されており、コントラクトのライフサイクルは、すべてのpublic/external関数を非決定的に訪れることができるループで表現されています。
 このようにして、任意の関数を解析する際には、無制限の数のトランザクションにおけるコントラクト全体の動作が考慮されます。
 ループはこのエンジンで完全にサポートされています。
@@ -1073,10 +1142,30 @@ SMTソルバーを主とし、 `Spacer <https://spacer.bitbucket.io/>`_ をHorn�
   これをコンパイラの `コールバックメカニズム <https://github.com/ethereum/solc-js>`_ と併用することで、システム内の任意のソルバーバイナリを採用して、クエリの結果をコンパイラに同期して返すことができます。
   これは、どのソルバーを呼び出すかによって、BMCとCHCの両方で使用できます。
 
+=======
+Horn solvers
+====================
+
+CHC engine uses a Horn solver to check verification conditions.
+Currently, SMTChecker supports two Horn solvers:
+`z3 <https://github.com/Z3Prover/z3>`_,
+which relies on `Spacer <https://spacer.bitbucket.io/>`_
+internally and `Eldarica <https://github.com/uuverifiers/eldarica>`_.
+
+The user can choose which solvers should be used, if available, via the CLI
+option ``--model-checker-solvers {all,eld,smtlib2,z3}`` or the JSON option
+``settings.modelChecker.solvers=[smtlib2,z3]``, where:
+
+- ``eld`` is used via its binary which must be installed in the system. Only CHC uses ``eld``, and only if ``z3`` is not enabled.
+- ``smtlib2`` outputs Horn queries in the `smtlib2 <http://smtlib.cs.uiowa.edu/>`_ format.
+  These can be used together with the compiler's `callback mechanism <https://github.com/argotorg/solc-js>`_ so that
+  any solver binary from the system can be employed to synchronously return the results of the queries to the compiler.
+>>>>>>> english/develop
 - ``z3`` is available statically in ``soljson.js`` (from Solidity 0.6.9), that is, the JavaScript binary of the compiler. Otherwise it is used via its binary which must be installed in the system.
 
 .. note::
 
+<<<<<<< HEAD
     .. z3 version 4.8.16 broke ABI compatibility with previous versions and cannot be used with solc <=0.8.13.
     .. If you are using z3 >=4.8.16 please use solc>=0.8.14, and conversely, only use older z3 with older solc releases.
     .. We also recommend using the latest z3 release which is what SMTChecker also does.
@@ -1090,6 +1179,17 @@ SMTソルバーを主とし、 `Spacer <https://spacer.bitbucket.io/>`_ をHorn�
 .. of environments, including in the browser, most users will almost never need to be
 .. concerned about this option. More advanced users might apply this option to try
 .. alternative solvers on more complex problems.
+=======
+If the CHC engine is enabled, it uses ``z3`` by default.
+Since ``z3`` is available for a great variety
+of environments, including in the browser, most users will almost never need to be
+concerned about this option. More advanced users might apply this option to try
+alternative solvers on more complex problems.
+
+*******************************
+Abstraction and False Positives
+*******************************
+>>>>>>> english/develop
 
 BMCもCHCも ``z3`` を採用しており、 ``z3`` はブラウザを含めてより多様な環境で利用できるため、ほとんどのユーザーはこのオプションを気にする必要はないでしょう。
 上級者であれば、より複雑な問題に対して別のソルバーを試すためにこのオプションを適用するかもしれません。
@@ -1155,9 +1255,15 @@ SMTCheckerのエンコーディングは可能な限り正確を期しており�
 .. For more details on how the SMT encoding works internally, see the paper
 .. `SMT-based Verification of Solidity Smart Contracts <https://github.com/chriseth/solidity_isola/blob/master/main.pdf>`_.
 
+<<<<<<< HEAD
 SMTエンコーディングの内部動作の詳細については、論文 `SMT-based Verification of Solidity Smart Contracts <https://github.com/chriseth/solidity_isola/blob/master/main.pdf>`_ を参照してください。
 
 .. Function Calls
+=======
+The CHC engine creates nonlinear Horn clauses that use summaries of the called
+functions to support internal function calls. External function calls are treated
+as calls to unknown code, including potential reentrant calls.
+>>>>>>> english/develop
 
 関数呼び出し
 ============
@@ -1180,12 +1286,17 @@ CHCエンジンは、内部関数の呼び出しをサポートするために�
 複雑な純関数は、引数上の解釈されない関数（UF）によって抽象化されます。
 
 +-----------------------------------+--------------------------------------+
+<<<<<<< HEAD
 |関数                               |BMC/CHCの挙動                         |
+=======
+|Functions                          |CHC behavior                          |
+>>>>>>> english/develop
 +===================================+======================================+
 |``assert``                         |Verification target.                  |
 +-----------------------------------+--------------------------------------+
 |``require``                        |仮定                                  |
 +-----------------------------------+--------------------------------------+
+<<<<<<< HEAD
 |internalコール                     |BMC: Inline function call.            |
 |                                   |CHC: Function summaries.              |
 +-----------------------------------+--------------------------------------+
@@ -1193,6 +1304,11 @@ CHCエンジンは、内部関数の呼び出しをサポートするために�
 |                                   |erase knowledge about state variables |
 |                                   |and local storage references.         |
 |                                   |CHC: Assume called code is unknown.   |
+=======
+|internal call                      |Function summaries.                   |
++-----------------------------------+--------------------------------------+
+|external call to known code        |Assume called code is unknown.        |
+>>>>>>> english/develop
 |                                   |Try to infer invariants that hold     |
 |                                   |after the call returns.               |
 +-----------------------------------+--------------------------------------+
@@ -1212,15 +1328,12 @@ CHCエンジンは、内部関数の呼び出しをサポートするために�
 |implementation (external or        |                                      |
 |complex)                           |                                      |
 +-----------------------------------+--------------------------------------+
-|external functions without         |BMC: Erase state knowledge and assume |
-|implementation                     |result is nondeterministic.           |
-|                                   |CHC: Nondeterministic summary.        |
-|                                   |Try to infer invariants that hold     |
+|external functions without         |Nondeterministic summary.             |
+|implementation                     |Try to infer invariants that hold     |
 |                                   |after the call returns.               |
 +-----------------------------------+--------------------------------------+
-|transfer                           |BMC: Checks whether the contract's    |
+|transfer                           |Checks whether the contract's         |
 |                                   |balance is sufficient.                |
-|                                   |CHC: does not yet perform the check.  |
 +-----------------------------------+--------------------------------------+
 |others                             |現在は未サポート                      |
 +-----------------------------------+--------------------------------------+

@@ -2,7 +2,7 @@
 共通パターン
 ############
 
-.. index:: withdrawal
+.^. index:: withdrawal
 
 .. _withdrawal_pattern:
 
@@ -25,7 +25,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.4;
+    pragma solidity >=0.8.4 <0.10.0;
 
     contract WithdrawalContract {
         address public richest;
@@ -52,7 +52,8 @@
             uint amount = pendingWithdrawals[msg.sender];
             // Reentrancy攻撃を防ぐため、送金前にpendingしている返金の額をゼロにすることを忘れないでください
             pendingWithdrawals[msg.sender] = 0;
-            payable(msg.sender).transfer(amount);
+            (bool success, ) = payable(msg.sender).call{value: amount}("");
+            require(success);
         }
     }
 
@@ -63,7 +64,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.4;
+    pragma solidity >=0.8.4 <0.10.0;
 
     contract SendContract {
         address payable public richest;
@@ -79,8 +80,14 @@
 
         function becomeRichest() public payable {
             if (msg.value <= mostSent) revert NotEnoughEther();
+<<<<<<< HEAD
             // この行は問題を引き起こす可能性があります（以下で説明します）。
             richest.transfer(msg.value);
+=======
+            // This line can cause problems (explained below).
+            (bool success, ) = richest.call{value: msg.value}("");
+            require(success);
+>>>>>>> english/develop
             richest = payable(msg.sender);
             mostSent = msg.value;
         }
@@ -131,7 +138,7 @@
     :force:
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.4;
+    pragma solidity >=0.8.4 <0.10.0;
 
     contract AccessRestriction {
         // これらはコンストラクション段階で代入され、`msg.sender`はこのコントラクトを作成するアカウントです
@@ -192,8 +199,10 @@
                 revert NotEnoughEther();
 
             _;
-            if (msg.value > amount)
-                payable(msg.sender).transfer(msg.value - amount);
+            if (msg.value > amount) {
+                (bool success, ) = payable(msg.sender).call{value: msg.value - amount}("");
+                require(success);
+            }
         }
 
         function forceOwnerChange(address newOwner)
@@ -283,7 +292,7 @@
     :force:
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.4;
+    pragma solidity >=0.8.4 <0.10.0;
 
     contract StateMachine {
         enum Stages {
