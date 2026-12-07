@@ -58,7 +58,7 @@ NatSpecには、サードパーティのツールが使用するアノテーシ�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.8.2 < 0.9.0;
+    pragma solidity >=0.8.2 < 0.10.0;
 
     /// @title A simulator for trees
     /// @author Larry A. Gardner

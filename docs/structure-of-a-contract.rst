@@ -26,7 +26,7 @@ Solidityのコントラクトは、オブジェクト指向言語のクラスに
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract SimpleStorage {
         uint storedData; // 状態変数
@@ -46,7 +46,7 @@ Solidityのコントラクトは、オブジェクト指向言語のクラスに
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.1 <0.9.0;
+    pragma solidity >=0.7.1 <0.10.0;
 
     contract SimpleAuction {
         function bid() public payable { // 関数
@@ -71,12 +71,15 @@ Solidityのコントラクトは、オブジェクト指向言語のクラスに
 
 オーバーロード、つまり、同じモディファイア名で異なるパラメータを持つことはできません。
 
+<<<<<<< HEAD
 関数と同様、モディファイアも :ref:`オーバーライド <modifier-overriding>` できます。
 
+=======
+>>>>>>> english/develop
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.22 <0.9.0;
+    pragma solidity >=0.4.22 <0.10.0;
 
     contract Purchase {
         address public seller;
@@ -104,7 +107,7 @@ Solidityのコントラクトは、オブジェクト指向言語のクラスに
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.22;
+    pragma solidity >=0.8.22 <0.10.0;
 
     event HighestBidIncreased(address bidder, uint amount); // イベント
 
@@ -130,7 +133,7 @@ NatSpecを使って、ユーザーにエラーを説明できます。
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.4;
+    pragma solidity >=0.8.4 <0.10.0;
 
     // 送金資金の不足。要求したのは`requested`だが、利用可能なのは`available`だけ。
     error NotEnoughFunds(uint requested, uint available);
@@ -159,7 +162,7 @@ NatSpecを使って、ユーザーにエラーを説明できます。
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract Ballot {
         struct Voter { // 構造体
@@ -180,7 +183,7 @@ NatSpecを使って、ユーザーにエラーを説明できます。
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract Purchase {
         enum State { Created, Locked, Inactive } // 列挙
