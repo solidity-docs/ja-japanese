@@ -17,7 +17,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract SimpleStorage {
         uint storedData;
@@ -34,9 +34,17 @@
 最初の行は、ソースコードがGPLバージョン3.0でライセンスされていることを示しています。
 このライセンス指定子は機械的に読み取り可能であり、ソースコードの公開がデフォルトとなっている環境では重要です。
 
+<<<<<<< HEAD
 2行目では、ソースコードがバージョン0.4.16からバージョン0.9.0の前までのSolidityで書かれたものであることを示しています（バージョン0.9.0は含みません）。
 この指示は、コントラクトが新しい（破壊的変更があった）コンパイラのバージョンでコンパイルできないことを保証するためのものです。
 :ref:`pragma<pragma>` は、コンパイラに対してソースコードをどのように扱うかを規定する指示であり、Solidityに限らず一般的に使われているものです（例: `pragma once <https://en.wikipedia.org/wiki/Pragma_once>`_ ）。
+=======
+The next line specifies that the source code is written for
+Solidity version 0.4.16, or a newer version of the language up to, but not including version 0.10.0.
+This is to ensure that the contract is not compilable with a new (breaking) compiler version, where it could behave differently.
+:ref:`Pragmas<pragma>` are common instructions for compilers about how to treat the
+source code (e.g. `pragma once <https://en.wikipedia.org/wiki/Pragma_once>`_).
+>>>>>>> english/develop
 
 Solidityにおけるコントラクトとは、Ethereumブロックチェーン上の特定のアドレスに存在するコード（ *関数* ）とデータ（ *ステート* ）の集合です。
 ``uint storedData;`` という行は、 ``uint`` （256ビットの非負整数）型の ``storedData`` という状態変数を宣言しています。
@@ -72,7 +80,7 @@ Solidityにおけるコントラクトとは、Ethereumブロックチェーン�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.26;
+    pragma solidity >=0.8.26 <0.10.0;
 
     // This will only compile via IR
     contract Coin {
@@ -191,9 +199,17 @@ WebアプリケーションなどのEthereumクライアントは、ブロック
 これは :ref:`require関数 <assert-and-require-statements>` と非常によく似ています。  
 どちらの方法でも、エラー名や追加データを指定でき、それらは呼び出し元（最終的にはフロントエンドアプリケーションやブロックエクスプローラ）に渡されるため、失敗の原因をより簡単にデバッグしたり、対応したりできます。
 
+<<<<<<< HEAD
 ``send`` 関数は、（すでにコインを持っている人なら）誰でも他の人にコインを送るために使えます。
 送金者が送金するのに十分なコインを持っていない場合は、 ``if`` の条件がtrueと評価されます。
 結果として、 ``revert`` は操作を失敗させ、送金者には ``InsufficientBalance`` というエラーの詳細を伝えます。
+=======
+The ``send`` function can be used by anyone (who already
+has some of these coins) to send coins to anyone else. If the sender does *not* have
+enough coins to send, the condition in ``require`` evaluates to false, triggering a ``revert``
+with the ``InsufficientBalance`` error. This error supplies the requested amount and available
+balance to the caller, which front-end applications or block explorers can surface for debugging.
+>>>>>>> english/develop
 
 .. note::
     このコントラクトを使ってあるアドレスにコインを送っても、ブロックチェーンエクスプローラではそのアドレスを見ても何もわかりません。

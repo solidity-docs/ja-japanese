@@ -54,9 +54,10 @@ Solidityのインラインアセンブリに使用される言語は :ref:`Yul <
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     library GetCode {
+        // This will report a warning - `at` will be promoted to reserved keyword
         function at(address addr) public view returns (bytes memory code) {
             assembly {
                 // コードのサイズを取得します。これはアセンブリが必要です。
@@ -82,7 +83,7 @@ Solidityのインラインアセンブリに使用される言語は :ref:`Yul <
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     library VectorSum {
         // この関数は、現在、オプティマイザが配列アクセスにおける境界チェックを除去しないため、効率が悪くなっています。
@@ -156,7 +157,7 @@ Solidityの変数やその他の識別子は、それら名前を使ってアク
     :force:
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.8.10 <0.9.0;
+    pragma solidity >=0.8.10 <0.10.0;
 
     contract C {
         // 返り値を格納する変数 @fun に新しいセレクタとアドレスを代入します。
@@ -178,6 +179,7 @@ Solidityの変数やその他の識別子は、それら名前を使ってアク
 .. Therefore, their "address" is composed of a slot and a byte-offset inside that slot.
 .. To retrieve the slot pointed to by the variable ``x``, you use ``x.slot``, and to retrieve the byte-offset you use ``x.offset``.
 
+<<<<<<< HEAD
 ローカルストレージ変数や状態変数（transient storage含む）の場合、必ずしも1つのストレージスロットを占有しているわけではないので、単一のYul識別子では不十分です。
 そのため、変数の「アドレス」は、スロットとそのスロット内のバイトオフセットで構成されます。
 変数 ``x`` が指すスロットを取得するには ``x.slot`` を、バイトオフセットを取得するには ``x.offset`` を使います。
@@ -195,12 +197,21 @@ Solidityの変数やその他の識別子は、それら名前を使ってアク
 
 ローカルSolidityの変数は代入に利用できます。
 例:
+=======
+.. warning::
+    The compiler assigns each state variable a disjoint storage region (see
+    :ref:`storage layout <storage-inplace-encoding>`). Using ``.slot`` to place two variables in
+    overlapping storage lies outside these guarantees, and operations that depend on the layout,
+    such as a storage-to-storage copy, may then produce incorrect results.
+
+Local Solidity variables are available for assignments, for example:
+>>>>>>> english/develop
 
 .. code-block:: solidity
     :force:
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.8.28 <0.9.0;
+    pragma solidity >=0.8.28 <0.10.0;
 
     // This will report a warning
     contract C {
@@ -469,12 +480,18 @@ Solidityの複数のバージョンで互換性のあるライブラリを開発
         ...
     }
 
+<<<<<<< HEAD
 .. Note that we will disallow the annotation via comment in a future breaking release; so, if you are not concerned with backward-compatibility with older compiler versions, prefer using the dialect string.
 
 なお、コメントによるアノテーションは、将来のブレーキングリリースで禁止する予定です。
 したがって、古いコンパイラのバージョンとの後方互換性にこだわらない場合は、方言文字列を使用することをお勧めします。
 
 .. TODO:
+=======
+.. warning::
+    The ``memory-safe-assembly`` special comment is deprecated and scheduled for removal.
+    In new code targeting recent compilers, use the assembly block annotation.
+>>>>>>> english/develop
 
 Advanced Safe Use of Memory
 ---------------------------
