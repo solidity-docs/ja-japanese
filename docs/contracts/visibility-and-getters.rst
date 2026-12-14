@@ -85,7 +85,7 @@ Solidityは、実際のEVMメッセージコールを作成する外部関数と
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract C {
         function f(uint a) private pure returns (uint b) { return a + 1; }
@@ -101,7 +101,7 @@ Solidityは、実際のEVMメッセージコールを作成する外部関数と
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract C {
         uint private data;
@@ -151,7 +151,7 @@ Solidityは、実際のEVMメッセージコールを作成する外部関数と
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract C {
         uint public data = 42;
@@ -176,7 +176,7 @@ Solidityは、実際のEVMメッセージコールを作成する外部関数と
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract C {
         uint public data;
@@ -201,7 +201,7 @@ Solidityは、実際のEVMメッセージコールを作成する外部関数と
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract arrayExample {
         // パブリック状態変数
@@ -232,7 +232,7 @@ Solidityは、実際のEVMメッセージコールを作成する外部関数と
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract Complex {
         struct Data {

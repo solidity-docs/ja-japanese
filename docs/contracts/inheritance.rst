@@ -53,7 +53,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     contract Owned {
         address payable owner;
@@ -129,7 +129,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     contract Owned {
         address payable owner;
@@ -181,7 +181,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     contract Owned {
         address payable owner;
@@ -226,6 +226,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
         }
     }
 
+<<<<<<< HEAD
 .. If ``Final`` calls a function of ``super``, it does not simply call this function on one of its base contracts.
 .. Rather, it calls this function on the next base contract in the final inheritance graph, so it will call ``Base1.emitEvent()`` (note that the final inheritance sequence is -- starting with the most derived contract: Final, Base2, Base1, Emittable, Owned).
 .. The actual function that is called when using super is not known in the context of the class where it is used, although its type is known.
@@ -236,6 +237,18 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 したがって、 ``Base1.emitEvent()`` が呼び出されます（最も派生したコントラクトから始まる最終的な継承順は、Final → Base2 → Base1 → Emittable → Owned です）。  
 ``super`` を使った場合に実際に呼び出される関数は、それが使われているクラスの文脈内では特定できませんが、その型（シグネチャ）はわかっています。  
 これは通常の仮想関数の探索と似ています。
+=======
+If ``Final`` calls a function of ``super``, it does not simply
+call this function on one of its base contracts.  Rather, it
+calls this function on the next base contract in the final
+inheritance graph, so it will call ``Base2.emitEvent()`` (note that
+the final inheritance sequence is -- starting with the most
+derived contract: Final, Base2, Base1, Emittable, Owned).
+The actual function that is called when using super is
+not known in the context of the class where it is used,
+although its type is known. This is similar for ordinary
+virtual method lookup.
+>>>>>>> english/develop
 
 .. index:: ! overriding;function
 
@@ -261,7 +274,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     contract Base
     {
@@ -289,7 +302,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     contract Base1
     {
@@ -317,7 +330,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     contract A { function f() public pure{} }
     contract B is A {}
@@ -377,7 +390,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     contract A
     {
@@ -398,6 +411,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 
     パブリックな状態変数は、外部関数をオーバーライドできますが、それ自体をオーバーライドできません。
 
+<<<<<<< HEAD
 .. index:: ! overriding;modifier
 
 .. _modifier-overriding:
@@ -454,6 +468,8 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
         modifier foo() override(Base1, Base2) {_;}
     }
 
+=======
+>>>>>>> english/develop
 .. index:: ! constructor
 
 .. _constructor:
@@ -491,7 +507,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     abstract contract A {
         uint public a;
@@ -536,7 +552,7 @@ Solidityは、ポリモーフィズムを含む多重継承をサポートして
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     contract Base {
         uint x;
@@ -629,7 +645,7 @@ SolidityはPythonに似ていますが、ベースクラスの有向非巡回グ
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract X {}
     contract A is X {}
@@ -658,7 +674,7 @@ SolidityはPythonに似ていますが、ベースクラスの有向非巡回グ
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     contract Base1 {
         constructor() {}
@@ -702,5 +718,4 @@ The only situations where, due to inheritance, a contract may contain multiple d
 - Overloading of functions.
 - Overriding of virtual functions.
 - Overriding of external virtual functions by state variable getters.
-- Overriding of virtual modifiers.
 - Overloading of events.

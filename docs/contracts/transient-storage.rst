@@ -49,7 +49,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.28;
+    pragma solidity >=0.8.28 <0.10.0;
 
     contract Generosity {
         mapping(address => bool) sentGifts;
@@ -141,7 +141,7 @@ EIP-1153 の仕様で述べられている注意点を踏まえると、トラ�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.28;
+    pragma solidity >=0.8.28 <0.10.0;
 
     contract MulService {
         uint transient multiplier;
@@ -187,6 +187,7 @@ EIP-1153 の仕様で述べられている注意点を踏まえると、トラ�
 .. This, however, can easily lead to unexpected behaviour in complex transactions,
 .. in which values set by a previous call into the contract within the same transaction remain.
 
+<<<<<<< HEAD
 別の例として、トランジェントストレージは比較的安価なキー・バリュー型ストアとして構成されているため、  
 スマートコントラクトの開発者が、トランジェントストレージをメモリ上のマッピングの代替として使用したくなるかもしれません。
 しかしその際に、変更されたキーの管理を行わず、呼び出しの最後にマッピングをクリアしないような実装をすると、  
@@ -215,3 +216,10 @@ EIP-1153 の仕様で述べられている注意点を踏まえると、トラ�
 このような問題を回避し、複雑なトランザクション内でのコントラクトの挙動を分析しやすくするためにも、  
 スマートコントラクトへの呼び出しの最後には、トランジェントストレージを完全にクリアすることが常に推奨されます。
 詳しくは `EIP-1153 のセキュリティに関する注意事項セクション <https://eips.ethereum.org/EIPS/eip-1153#security-considerations>`_ を参照してください。
+=======
+It is recommend to generally always clear transient storage completely at the end of a call
+into your smart contract to avoid these kinds of issues and to simplify
+the analysis of the behaviour of your contract within complex transactions.
+Check the `Security Considerations section of EIP-1153 <https://eips.ethereum.org/EIPS/eip-1153#security-considerations>`_
+for further details.
+>>>>>>> english/develop
