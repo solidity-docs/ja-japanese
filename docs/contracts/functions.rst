@@ -20,7 +20,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.1 <0.9.0;
+    pragma solidity >=0.7.1 <0.10.0;
 
     function sum(uint[] memory arr) pure returns (uint s) {
         for (uint i = 0; i < arr.length; i++)
@@ -73,7 +73,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract Simple {
         uint sum;
@@ -104,7 +104,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract Simple {
         function arithmetic(uint a, uint b)
@@ -134,7 +134,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract Simple {
         function arithmetic(uint a, uint b)
@@ -153,8 +153,14 @@ return変数を持つ関数を終了するためにearly  ``return`` を使用�
 
 .. note::
 
+<<<<<<< HEAD
     .. You cannot return some types from non-internal functions.
     .. This includes the types listed below and any composite types that recursively contain them:
+=======
+    - mappings,
+    - internal function types,
+    - reference types with location set to ``storage``.
+>>>>>>> english/develop
 
     非内部関数から返せない型もあります。
     これには、以下に挙げる型と、それらを再帰的に含む複合型が含まれます。
@@ -211,6 +217,15 @@ view関数
 ..   usually known at compile-time and the static checker performs compile-time checks.
 
 .. note::
+<<<<<<< HEAD
+=======
+  The opcode ``STATICCALL`` is used when ``view`` functions are called, which enforces the state
+  to stay unmodified as part of the EVM execution. For library ``view`` functions
+  ``DELEGATECALL`` is used, because there is no combined ``DELEGATECALL`` and ``STATICCALL``.
+  This means library ``view`` functions do not have run-time checks that prevent state
+  modifications. This should not impact security negatively because library code is
+  usually known at compile-time and the static checker performs compile-time checks.
+>>>>>>> english/develop
 
     コンパイラのEVMのターゲットがByzantium以降（デフォルト）の場合、 ``view`` 関数が呼び出されるとオペコード ``STATICCALL`` が使用され、EVM実行の一部として状態が変更されないように強制されます。
     ライブラリ ``view`` 関数では、 ``DELEGATECALL`` と ``STATICCALL`` の組み合わせがないため、 ``DELEGATECALL`` が使用されます。
@@ -241,7 +256,7 @@ view関数
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.5.0 <0.9.0;
+    pragma solidity >=0.5.0 <0.10.0;
 
     contract C {
         function f(uint a, uint b) public view returns (uint) {
@@ -295,6 +310,11 @@ pure関数
 ..   which does not guarantee that the state is not read, but at least that it is not modified.
 
 .. note::
+<<<<<<< HEAD
+=======
+  The opcode ``STATICCALL`` is used when ``pure`` functions are called,
+  which does not guarantee that the state is not read, but at least that it is not modified.
+>>>>>>> english/develop
 
     コンパイラのEVMターゲットがByzantium以降（デフォルト）の場合、オペコード ``STATICCALL`` が使用されます。
     これは、状態が読み取られないことを保証するものではありませんが、少なくとも修正されないことを保証するものです。
@@ -317,7 +337,7 @@ pure関数
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.5.0 <0.9.0;
+    pragma solidity >=0.5.0 <0.10.0;
 
     contract C {
         function f(uint a, uint b) public pure returns (uint) {
@@ -430,6 +450,7 @@ receive Ether関数もpayable fallback関数も存在しない場合、コント
 - Etherの送信
 
 .. warning::
+<<<<<<< HEAD
     .. When Ether is sent directly to a contract (without a function call, i.e. sender uses ``send`` or ``transfer``) but the receiving contract does not define a receive Ether function or a payable fallback function, an exception will be thrown, sending back the Ether (this was different before Solidity v0.4.0).
     .. If you want your contract to receive Ether, you have to implement a receive Ether function (using payable fallback functions for receiving Ether is not recommended, since the fallback is invoked and would not fail for interface confusions on the part of the sender).
 
@@ -450,6 +471,20 @@ receive Ether関数もpayable fallback関数も存在しない場合、コント
 ..     than the sum of some manual accounting implemented in a
 ..     contract (i.e. having a counter updated in the receive Ether function).
 
+=======
+    ``send()`` and ``transfer()`` are deprecated and scheduled for removal.
+    See the section on :ref:`send <send-address-member>` and :ref:`transfer <balance-transfer-address-members>` for more information.
+
+.. warning::
+    When Ether is sent directly to a contract (without a function call, i.e. sender uses ``send`` or ``transfer``)
+    but the receiving contract does not define a receive Ether function or a payable fallback function,
+    an exception will be thrown, sending back the Ether (this was different
+    before Solidity v0.4.0). If you want your contract to receive Ether,
+    you have to implement a receive Ether function (using payable fallback functions for receiving Ether is
+    not recommended, since the fallback is invoked and would not fail for interface confusions
+    on the part of the sender).
+
+>>>>>>> english/develop
 .. warning::
 
     Etherを受け取る関数を持たないコントラクトは、 *coinbaseトランザクション* （別名: *minerブロックリワード* ）の受信者として、または ``selfdestruct`` の宛先としてEtherを受け取ることができます。
@@ -464,7 +499,7 @@ receive Ether関数もpayable fallback関数も存在しない場合、コント
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     // このコントラクトは、送られてきたEtherをすべて保持し、それを取り戻す方法はありません。
     contract Sink {
@@ -549,7 +584,7 @@ fallback関数
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.2 <0.9.0;
+    pragma solidity >=0.6.2 <0.10.0;
 
     contract Test {
         uint x;
@@ -581,8 +616,14 @@ fallback関数
             // その上で ``send`` を呼び出すには ``address payable`` 型に変換する必要があります。
             address payable testPayable = payable(address(test));
 
+<<<<<<< HEAD
             // 誰かがそのコントラクトにEtherを送ると、送金は失敗します。
             // つまり、ここではfalseが返されます。
+=======
+            // If someone sends Ether to that contract,
+            // the transfer will fail, i.e. this returns false here.
+            // This will report a warning (deprecation)
+>>>>>>> english/develop
             return testPayable.send(2 ether);
         }
 
@@ -625,7 +666,7 @@ fallback関数
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract A {
         function f(uint value) public pure returns (uint out) {
@@ -647,7 +688,7 @@ fallback関数
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     // これはコンパイルできません
     contract A {
@@ -691,7 +732,7 @@ fallback関数
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract A {
         function f(uint8 val) public pure returns (uint8 out) {
