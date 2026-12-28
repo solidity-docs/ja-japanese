@@ -57,7 +57,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.29;
+    pragma solidity >=0.8.29 <0.10.0;
 
     struct S {
         int32 x;
@@ -253,7 +253,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract C {
         struct S { uint16 a; uint16 b; uint256 c; }
@@ -430,7 +430,7 @@ JSON出力
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.28;
+    pragma solidity >=0.8.28 <0.10.0;
     contract A {
         struct S {
             uint128 a;

@@ -1,4 +1,10 @@
-cmake_minimum_required(VERSION 3.13.0)
+cmake_minimum_required(VERSION 3.28)
+
+# CMake 3.28 scans C++20 sources for modules by default. We do not use them and the scanning causes
+# broken rebuilds with the Visual Studio generator.
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(ETH_CMAKE_DIR   "${CMAKE_CURRENT_LIST_DIR}/cmake"   CACHE PATH "The path to the cmake directory")
 list(APPEND CMAKE_MODULE_PATH ${ETH_CMAKE_DIR})
@@ -16,14 +22,8 @@ endif()
 
 include(EthToolchains)
 
-# Set cmake_policies
-include(EthPolicy)
-eth_policy()
-
-# project name and version should be set after cmake_policy CMP0048
-set(PROJECT_VERSION "0.8.31")
-# OSX target needed in order to support std::visit
-set(CMAKE_OSX_DEPLOYMENT_TARGET "10.14")
+set(PROJECT_VERSION "0.9.1")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0")
 project(solidity VERSION ${PROJECT_VERSION} LANGUAGES C CXX)
 
 include(TestBigEndian)
@@ -67,6 +67,10 @@ else ()
   find_package(nlohmann_json REQUIRED)
   find_package(range-v3 REQUIRED)
 endif()
+add_compile_definitions(JSON_USE_IMPLICIT_CONVERSIONS=0)
+# TODO: Remove once the emscripten build uses emscripten >= 4.0.0, whose standard library
+# defines __cpp_lib_three_way_comparison.
+add_compile_definitions(JSON_HAS_THREE_WAY_COMPARISON=1)
 
 find_package(Threads)
 
@@ -129,7 +133,6 @@ add_subdirectory(libevmasm)
 add_subdirectory(libyul)
 add_subdirectory(libsolidity)
 add_subdirectory(libsolc)
-add_subdirectory(libstdlib)
 
 if (NOT ONLY_BUILD_SOLIDITY_LIBRARIES)
 	add_subdirectory(tools)

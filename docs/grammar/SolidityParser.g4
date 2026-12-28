@@ -150,8 +150,14 @@ locals[boolean payableSet = false, boolean visibilitySet = false]
  */
 stateMutability: Pure | View | Payable;
 /**
+<<<<<<< HEAD
  * 関数、モディファイア、状態変数に使用されるオーバーライド指定子。
  * オーバーライドされる複数のベースコントラクトにあいまいな宣言がある場合、基本コントラクトの完全なリストを指定する必要があります。
+=======
+ * An override specifier used for functions, or state variables.
+ * In cases where there are ambiguous declarations in several base contracts being overridden,
+ * a complete list of base contracts has to be given.
+>>>>>>> english/develop
  */
 overrideSpecifier: Override (LParen overrides+=identifierPath (Comma overrides+=identifierPath)* RParen)?;
 /**
@@ -183,19 +189,10 @@ locals[
  * モディファイアの定義。
  * モディファイアの本体ブロック内では、アンダースコアは識別子として使用できませんが、モディファイアが適用される関数本体のプレースホルダー文として使用できることに注意してください。
  */
-modifierDefinition
-locals[
-	boolean virtualSet = false,
-	boolean overrideSpecifierSet = false
-]
-:
+modifierDefinition:
 	Modifier name=identifier
 	(LParen (arguments=parameterList)? RParen)?
-	(
-		{!$virtualSet}? Virtual {$virtualSet = true;}
-		| {!$overrideSpecifierSet}? overrideSpecifier {$overrideSpecifierSet = true;}
-	)*
-	(Semicolon | body=block);
+	body=block;
 
 /**
  * fallback関数の定義。

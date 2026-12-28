@@ -9,13 +9,18 @@
 モディファイアは、宣言的な方法で関数の動作を変更するために使用できます。
 例えば、モディファイアを使って、関数を実行する前に自動的に条件をチェックできます。
 
+<<<<<<< HEAD
 モディファイアはコントラクトの継承可能なプロパティであり、派生コントラクトでオーバーライドできますが、 ``virtual`` マークが付いている場合に限ります。
 詳細は、 :ref:`モディファイアのオーバーライド <modifier-overriding>` を参照してください。
+=======
+Modifiers are inheritable properties of contracts. A derived contract inherits
+modifiers from its base contracts.
+>>>>>>> english/develop
 
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.1 <0.9.0;
+    pragma solidity >=0.7.1 <0.10.0;
 
     contract owned {
         constructor() { owner = payable(msg.sender); }
@@ -84,10 +89,17 @@
         }
     }
 
+<<<<<<< HEAD
 .. If you want to access a modifier ``m`` defined in a contract ``C``, you can use ``C.m`` to
 .. reference it without virtual lookup. It is only possible to use modifiers defined in the current
 .. contract or its base contracts. Modifiers can also be defined in libraries but their use is
 .. limited to functions of the same library.
+=======
+If you want to access a modifier ``m`` defined in a contract ``C``, you can use ``C.m`` to
+reference it. It is only possible to use modifiers defined in the current
+contract or its base contracts. Modifiers can also be defined in libraries but their use is
+limited to functions of the same library.
+>>>>>>> english/develop
 
 コントラクト ``C`` で定義されたモディファイア ``m`` にアクセスしたい場合は、 ``C.m`` を使って仮想ルックアップなしで参照できます。
 現在のコントラクトまたはそのベースコントラクトで定義されたモディファイアのみを使用できます。
@@ -127,6 +139,7 @@
 .. The modifier can, however, choose not to execute the function body at all and in that case the return
 .. variables are set to their :ref:`default values<default-value>` just as if the function had an empty body.
 
+<<<<<<< HEAD
 ``return;`` を持つモディファイアからの明示的なリターンは、関数が返す値に影響を与えません。
 しかし、モディファイアは、関数本体を全く実行しないことを選択でき、その場合、関数本体が空であった場合と同様に、戻り値の変数は :ref:`デフォルト値<default-value>` に設定されます。
 
@@ -138,3 +151,8 @@
 
 モディファイアの引数には任意の式が許されており、このコンテキストでは、関数から見えるすべてのシンボルがモディファイアでも見えます。
 モディファイアで導入されたシンボルは、（オーバーライドによって変更される可能性があるため）関数では見えません。
+=======
+Arbitrary expressions are allowed for modifier arguments and in this context,
+all symbols visible from the function are visible in the modifier. Symbols
+introduced in the modifier are not visible in the function.
+>>>>>>> english/develop

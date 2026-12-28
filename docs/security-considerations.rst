@@ -58,7 +58,7 @@ Reentrancy
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     // このコントラクトにはバグが含まれています - 使わないでください
     contract Fund {
@@ -66,20 +66,31 @@ Reentrancy
         mapping(address => uint) shares;
         /// シェアを引き出す
         function withdraw() public {
+        // This will report a warning (deprecation)
             if (payable(msg.sender).send(shares[msg.sender]))
                 shares[msg.sender] = 0;
         }
     }
 
+<<<<<<< HEAD
 この問題は、 ``send`` にガス制限があるため、それほど深刻ではありませんが、それでも脆弱性があります。
 Etherの送金には常にコードの実行が含まれるため、受信者は ``withdraw`` にコールバックするコントラクトになる可能性があります。
 これにより、複数回の払い戻しが可能となり、基本的にはコントラクト内のすべてのEtherを回収できます。
 特に、以下のコントラクトは、デフォルトで残りのガスをすべて送金する ``call`` を使用しているため、攻撃者は複数回返金できます。
+=======
+The problem is not too serious here because of the limited gas as part of ``send``,
+but it still exposes a weakness:
+Ether transfer can always include code execution,
+so the recipient could be a contract that calls back into ``withdraw``.
+This would let it get multiple refunds and, basically, retrieve all the Ether in the contract.
+In particular, the following contract will allow an attacker to refund multiple times
+as it uses ``call`` which does not limit the amount of gas that is forwarded by default:
+>>>>>>> english/develop
 
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.2 <0.9.0;
+    pragma solidity >=0.6.2 <0.10.0;
 
     // このコントラクトにはバグが含まれています - 使わないでください
     contract Fund {
@@ -98,7 +109,7 @@ Re-entrancyを避けるために、以下のようなChecks-Effects-Interactions
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.2 <0.10.0;
 
     contract Fund {
         /// @dev Etherシェアのマッピング
@@ -107,7 +118,8 @@ Re-entrancyを避けるために、以下のようなChecks-Effects-Interactions
         function withdraw() public {
             uint share = shares[msg.sender];
             shares[msg.sender] = 0;
-            payable(msg.sender).transfer(share);
+            (bool success, ) = msg.sender.call{value: share}("");
+            require(success);
         }
     }
 
@@ -143,8 +155,18 @@ Reentrancyは、Ether送金だけでなく、別のコントラクトでのあ�
 それでも、そのような関数はオンチェーン操作の一部として他のコントラクトから呼び出され、それらを引き伸ばすことができます。
 このようなケースについては、コントラクトのドキュメントで明示してください。
 
+<<<<<<< HEAD
 Etherの送受信
 =============
+=======
+- There is a way to forward more gas to the receiving contract using ``addr.call{value: x}("")``.
+  This is essentially the same as ``addr.transfer(x)``, only that it forwards all remaining gas,
+  subject to additional limits imposed by some EVM versions (such as the `63/64th rule <https://eips.ethereum.org/EIPS/eip-150>`_
+  introduced by ``tangerineWhistle``), and opens up the ability for the recipient to perform more expensive actions
+  (and it returns a failure code instead of automatically propagating the error).
+  This might include calling back into the sending contract or other state changes you might not have thought of.
+  So it allows for great flexibility for honest users but also for malicious actors.
+>>>>>>> english/develop
 
 .. - Neither contracts nor "externally-owned accounts" are currently able to prevent that someone sends them Ether.
 ..   Contracts can react on and reject a regular transfer, but there are ways to move Ether without creating a message call.
@@ -253,7 +275,7 @@ Etherの送受信
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.0;
+    pragma solidity >=0.8.0 <0.10.0;
     contract ProxyWithMoreFunctionality {
         PermissionlessProxy proxy;
 
@@ -281,8 +303,13 @@ tx.origin
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
+<<<<<<< HEAD
     pragma solidity >=0.7.0 <0.9.0;
     // このコントラクトにはバグが含まれています - 使わないでください
+=======
+    pragma solidity >=0.7.0 <0.10.0;
+    // THIS CONTRACT CONTAINS A BUG - DO NOT USE
+>>>>>>> english/develop
     contract TxUserWallet {
         address owner;
 
@@ -293,6 +320,7 @@ tx.origin
         function transferTo(address payable dest, uint amount) public {
             // バグはここにあります。tx.originの代わりにmsg.senderを使用する必要があります。
             require(tx.origin == owner);
+            // This will report a warning (deprecation)
             dest.transfer(amount);
         }
     }
@@ -304,7 +332,7 @@ tx.origin
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
     interface TxUserWallet {
         function transferTo(address payable dest, uint amount) external;
     }
@@ -359,6 +387,7 @@ Solidityには、これらのオーバーフローを処理する2つのモー�
 ``unchecked { ... }`` を使ってこのチェックを無効にすることで、オーバーフローを静かに無視できます。
 上記のコードは、 ``unchecked { ... }``  でラップすると  ``0``  を返します。
 
+<<<<<<< HEAD
 .. Even in checked mode, do not assume you are protected from overflow bugs.
 .. In this mode, overflows will always revert. If it is not possible to avoid the overflow, this can lead to a smart contract being stuck in a certain state.
 
@@ -375,6 +404,10 @@ Solidityには、これらのオーバーフローを処理する2つのモー�
 .. :ref:`SMT checker<smt_checker>` to find potential overflows.
 
 ``require`` を使って入力の大きさを合理的な範囲に制限し、 :ref:`SMTチェッカー<smt_checker>` を使ってオーバーフローの可能性を見つけるようにしましょう。
+=======
+Try to use ``require`` to limit the size of inputs to a reasonable range and use the
+:ref:`SMT checker<formal_verification>` to find potential overflows.
+>>>>>>> english/develop
 
 .. _clearing-mappings:
 
@@ -396,7 +429,7 @@ Solidityの型 ``mapping`` （ :ref:`mapping-types` 参照）は、ストレー�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     contract Map {
         mapping(uint => uint)[] array;

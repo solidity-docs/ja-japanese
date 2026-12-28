@@ -6,12 +6,27 @@
 ライブラリ
 **********
 
+<<<<<<< HEAD
 ライブラリはコントラクトに似ていますが、その目的は、特定のアドレスに一度だけデプロイされ、そのコードはEVMの ``DELEGATECALL`` （Homesteadまでの ``CALLCODE`` ）機能を使って再利用されることです。
 ライブラリ関数が呼び出された場合、そのコードは呼び出したコントラクトのコンテキストで実行されます。
 つまり ``this`` は呼び出したコントラクトを指し、呼び出したコントラクトのストレージにアクセスできます。
 ライブラリは独立したソースコードの一部なので、呼び出し元のコントラクトの状態変数が明示的に提供されている場合にのみアクセスできます（そうでない場合は名前を付ける方法がありません）。
 ライブラリはステートレスであると想定されているため、ライブラリ関数は、ステートを変更しない場合（ ``view`` または ``pure`` 関数の場合）にのみ、直接（つまり ``DELEGATECALL`` を使用せずに）呼び出すことができます。
 ライブラリを破壊することはできません。
+=======
+Libraries are similar to contracts, but their purpose is that they are deployed
+only once at a specific address and their code is reused using the ``DELEGATECALL``
+feature of the EVM. This means that if library functions are called, their code
+is executed in the context of the calling contract, i.e. ``this`` points to the
+calling contract, and especially the storage from the calling contract can be
+accessed. As a library is an isolated piece of source code, it can only access
+state variables of the calling contract if they are explicitly supplied (it
+would have no way to name them, otherwise). Library functions can only be
+called directly (i.e. without the use of ``DELEGATECALL``) if they do not modify
+the state (i.e. if they are ``view`` or ``pure`` functions),
+because libraries are assumed to be stateless. In particular, it is
+not possible to destroy a library.
+>>>>>>> english/develop
 
 .. note::
 
@@ -55,7 +70,7 @@ EVMでこれを実現するために、コントラクトから呼び出され�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     // 呼び出し側のコントラクトでそのデータを保持するために使用される新しい構造体のデータ型を定義します。
     struct Data {
@@ -109,9 +124,18 @@ EVMでこれを実現するために、コントラクトから呼び出され�
 .. reference parameters, and they can have multiple storage reference
 .. parameters and in any position.
 
+<<<<<<< HEAD
 もちろん、このような方法でライブラリを使用する必要はありません。
 構造体のデータ型を定義せずにライブラリを使用することもできます。
 また、関数はストレージの参照パラメータなしで動作し、複数のストレージの参照パラメータを任意の位置に持つことができます。
+=======
+The calls to ``Set.contains``, ``Set.insert`` and ``Set.remove``
+are all compiled as calls (``DELEGATECALL``) to an external
+contract/library. If you use libraries, be aware that an
+actual external function call is performed.
+``msg.sender``, ``msg.value`` and ``this`` will retain their values
+in this call, though.
+>>>>>>> english/develop
 
 .. The calls to ``Set.contains``, ``Set.insert`` and ``Set.remove``
 .. are all compiled as calls (``DELEGATECALL``) to an external
@@ -135,7 +159,7 @@ EVMでこれを実現するために、コントラクトから呼び出され�
     :force:
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.0;
+    pragma solidity >=0.8.0 <0.10.0;
 
     struct bigint {
         uint[] limbs;
@@ -273,7 +297,7 @@ EVMでこれを実現するために、コントラクトから呼び出され�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.5.14 <0.9.0;
+    pragma solidity >=0.5.14 <0.10.0;
 
     library L {
         function f(uint256) external {}
