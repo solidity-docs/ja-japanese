@@ -38,7 +38,7 @@ Ethereumでプログラマティックにコントラクトを作成する方法
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.22 <0.9.0;
+    pragma solidity >=0.4.22 <0.10.0;
 
     contract OwnedToken {
         // `TokenCreator` は、以下で定義されるコントラクトの型です。

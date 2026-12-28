@@ -311,7 +311,7 @@ Solidityでは、タプルを除いて、上記で紹介したすべての型を
     :force:
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract Foo {
         function bar(bytes3[2] memory) public pure {}
@@ -658,7 +658,7 @@ pass 292 bytes total, broken down into:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.4;
+    pragma solidity >=0.8.4 <0.10.0;
 
     contract TestToken {
         error InsufficientBalance(uint256 available, uint256 required);
@@ -773,7 +773,7 @@ receive関数とfallback関数には ``inputs`` もありません。
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.4;
+    pragma solidity >=0.8.4 <0.10.0;
 
     contract Test {
         constructor() { b = hex"12345678901234567890123456789012"; }
@@ -831,7 +831,7 @@ receive関数とfallback関数には ``inputs`` もありません。
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.5 <0.9.0;
+    pragma solidity >=0.7.5 <0.10.0;
     pragma abicoder v2;
 
     contract Test {

@@ -59,7 +59,7 @@ OK:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract A {
         // ...
@@ -78,7 +78,7 @@ NG:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract A {
         // ...
@@ -100,7 +100,7 @@ OK:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     abstract contract A {
         function spam() public virtual pure;
@@ -122,7 +122,7 @@ NG:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     abstract contract A {
         function spam() virtual pure public;
@@ -278,7 +278,7 @@ OK:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     import "./Owned.sol";
 
@@ -296,7 +296,7 @@ NG:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract A {
         // ...
@@ -336,7 +336,7 @@ OK:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
     contract A {
         constructor() {
             // ...
@@ -374,7 +374,7 @@ NG:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
     contract A {
 
         // External functions
@@ -512,7 +512,7 @@ OK:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract Coin {
         struct Bank {
@@ -526,7 +526,7 @@ NG:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract Coin
     {
@@ -892,7 +892,7 @@ OK:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
     // Base contracts just to make this compile
     contract B {
         constructor(uint) {
@@ -930,7 +930,7 @@ NG:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     // Base contracts just to make this compile
     contract B {
@@ -1147,7 +1147,7 @@ OK:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.8.4 <0.9.0;
+    pragma solidity >=0.8.4 <0.10.0;
 
     abstract contract Math {
         error DivideByZero();
@@ -1159,7 +1159,7 @@ NG:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.8.4 <0.9.0;
+    pragma solidity >=0.8.4 <0.10.0;
 
     abstract contract Math {
         function divide(int256 numerator, int256 denominator) public virtual returns (uint256);
@@ -1280,7 +1280,7 @@ OK:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     // Owned.sol
     contract Owned {
@@ -1307,7 +1307,7 @@ OK:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     import "./Owned.sol";
 
@@ -1320,7 +1320,7 @@ NG:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.0 <0.9.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     // owned.sol
     contract owned {
@@ -1347,7 +1347,7 @@ NG:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.7.0;
+    pragma solidity >=0.7.0 <0.10.0;
 
     import "./owned.sol";
 
@@ -1467,7 +1467,7 @@ Solidityのコントラクトには、NatSpecコメントを含めることが�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     /// @author The Solidity Team
     /// @title A simple storage example

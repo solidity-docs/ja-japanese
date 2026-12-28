@@ -6,9 +6,17 @@
 定数の状態変数とイミュータブルの状態変数
 ****************************************
 
+<<<<<<< HEAD
 状態変数は ``constant`` または ``immutable`` として宣言できます。
 どちらの場合も、コントラクトが構築された後は、変数を変更できません。
 ``constant`` 変数の場合はコンパイル時に値を固定する必要がありますが、 ``immutable`` の場合はコンストラクション時にも値を代入できます。
+=======
+State variables can be declared as ``constant`` or ``immutable``.
+In both cases, the variables cannot be modified after the contract has been constructed.
+For ``constant`` variables, the value has to be runtime constant, i.e. it must always
+evaluate to the same value, while for ``immutable``, it can still be
+assigned at construction time.
+>>>>>>> english/develop
 
 また、ファイルレベルで ``constant`` 変数を定義することも可能です。
 
@@ -39,7 +47,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.21;
+    pragma solidity >=0.8.21 <0.10.0;
 
     uint constant X = 32**22 + 8;
 
@@ -78,10 +86,23 @@
 .. ``keccak256``, ``sha256``, ``ripemd160``, ``ecrecover``, ``addmod`` and ``mulmod``
 .. are allowed (even though, with the exception of ``keccak256``, they do call external contracts).
 
+<<<<<<< HEAD
 ``constant`` 変数については、コンパイル時に値が定数である必要があり、変数が宣言された場所で代入されなければなりません。
 ストレージ、ブロックチェーンデータ（例:  ``block.timestamp`` 、 ``address(this).balance`` 、 ``block.number`` ）、実行データ（ ``msg.value`` 、 ``gasleft()`` ）にアクセスしたり、外部コントラクトを呼び出したりする式はすべて許可されていません。
 メモリの割り当てに副作用を及ぼす可能性のある式は許可されますが、他のメモリオブジェクトに副作用を及ぼす可能性のある式は許可されません。
 組み込み関数の ``keccak256`` 、 ``sha256`` 、 ``ripemd160`` 、 ``ecrecover`` 、 ``addmod`` 、 ``mulmod`` は許可されています（ ``keccak256`` を除いて外部コントラクトをコールしていますが）。
+=======
+For ``constant`` variables, the value has to be runtime constant and it has to be
+assigned where the variable is declared. A runtime constant expression always evaluates to the same value,
+but that value is not necessarily computed at compile time (e.g. ``sha256("abc")``). Any expression
+that accesses storage, blockchain data (e.g. ``block.timestamp``, ``address(this).balance`` or
+``block.number``) or
+execution data (``msg.value`` or ``gasleft()``) or makes calls to external contracts is disallowed. Expressions
+that might have a side-effect on memory allocation are allowed, but those that
+might have a side-effect on other memory objects are not. The built-in functions
+``keccak256``, ``sha256``, ``ripemd160``, ``ecrecover``, ``addmod`` and ``mulmod``
+are allowed (even though, with the exception of ``keccak256``, they do call external contracts).
+>>>>>>> english/develop
 
 .. The reason behind allowing side-effects on the memory allocator is that it
 .. should be possible to construct complex objects like e.g. lookup-tables.

@@ -21,7 +21,7 @@ as well as the newer approach with ``require`` in function ``transferWithRequire
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.27;
+    pragma solidity >=0.8.27 <0.10.0;
 
     /// 送金の残高不足
     /// `required`必要だが、`available`しか利用可能でない

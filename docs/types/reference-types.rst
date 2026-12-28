@@ -59,6 +59,11 @@
     Constructor parameters cannot use ``calldata`` as their data location.
 
 .. note::
+    Arrays and structs that contain :ref:`internal function types <function_types>`, directly
+    or nested, cannot use ``calldata`` as their data location.
+    Calldata only holds ABI-encoded data and internal function types have no ABI encoding.
+
+.. note::
     Prior to version 0.5.0 the data location could be omitted, and would default to different locations
     depending on the kind of variable, function type, etc., but all complex types must now give an explicit
     data location.
@@ -80,7 +85,7 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.5.0 <0.9.0;
+    pragma solidity >=0.5.0 <0.10.0;
 
     contract C {
         // xのデータロケーションはstorageです。
@@ -204,7 +209,7 @@ Solidityには文字列操作関数はありませんが、サードパーティ
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.12;
+    pragma solidity >=0.8.12 <0.10.0;
 
     contract C {
         string s = "Storage";
@@ -233,7 +238,7 @@ Solidityのすべての変数と同様に、新しく割り当てられた配列
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract C {
         function f(uint len) public pure {
@@ -268,7 +273,7 @@ Solidityのすべての変数と同様に、新しく割り当てられた配列
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract C {
         function f() public pure {
@@ -287,7 +292,7 @@ Solidityのすべての変数と同様に、新しく割り当てられた配列
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract C {
         function f() public pure returns (uint24[2][4] memory) {
@@ -304,7 +309,7 @@ Solidityのすべての変数と同様に、新しく割り当てられた配列
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     // これではコンパイルできません。
     contract C {
@@ -321,7 +326,7 @@ Solidityのすべての変数と同様に、新しく割り当てられた配列
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract C {
         function f() public pure {
@@ -359,6 +364,7 @@ Solidityのすべての変数と同様に、新しく割り当てられた配列
     一方、 ``pop()`` をコールして長さを減少させると、削除される要素の「サイズ」に依存するコストが発生します。
     その要素が配列の場合は、 :ref:`delete<delete>` を呼び出すのと同様に、削除された要素を明示的にクリアすることが含まれるため、非常にコストがかかります。
 
+<<<<<<< HEAD
 .. note::
 
     配列の配列を（publicではなく）外部関数で使用するには、ABI coder v2を有効にする必要があります。
@@ -369,10 +375,12 @@ Solidityのすべての変数と同様に、新しく割り当てられた配列
     that return dynamic arrays, make sure to use an EVM that is set to
     Byzantium mode.
 
+=======
+>>>>>>> english/develop
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     contract ArrayContract {
         uint[2**20] aLotOfIntegers;
@@ -462,7 +470,14 @@ Solidityのすべての変数と同様に、新しく割り当てられた配列
 
 .. index:: ! array;dangling storage references
 
+<<<<<<< HEAD
 .. Dangling References to Storage Array Elements
+=======
+.. _dangling-storage-references:
+
+Dangling References to Storage Array Elements
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>>>>>>> english/develop
 
 文字列の要素へのダングリング参照
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -478,7 +493,7 @@ Solidityのすべての変数と同様に、新しく割り当てられた配列
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.8.0 <0.9.0;
+    pragma solidity >=0.8.0 <0.10.0;
 
     contract C {
         uint[][] s;
@@ -515,7 +530,7 @@ Solidityでは、ストレージ内の値型への参照を宣言できないこ
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.8.0 <0.9.0;
+    pragma solidity >=0.8.0 <0.10.0;
 
     contract C {
         uint[] s;
@@ -557,7 +572,7 @@ bytes配列に ``.push()`` を行うと、ストレージ内のレイアウト�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.8.0 <0.9.0;
+    pragma solidity >=0.8.0 <0.10.0;
 
     // This will report a warning
     contract C {
@@ -620,7 +635,7 @@ bytes配列に ``.push()`` を行うと、ストレージ内のレイアウト�
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.8.5 <0.9.0;
+    pragma solidity >=0.8.5 <0.10.0;
     contract Proxy {
         /// @dev プロキシ（すなわちこのコントラクト）で管理するクライアントコントラクトのアドレス
         address client;
@@ -655,7 +670,7 @@ Solidityでは、構造体の形で新しい型を定義する方法を提供し
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.2 <0.10.0;
 
     // 2つのフィールドを持つ新しい型を定義します。
     // 構造体をコントラクトの外部で宣言すると、複数のコントラクトで共有できるようになります。
@@ -701,8 +716,8 @@ Solidityでは、構造体の形で新しい型を定義する方法を提供し
                 return false;
             uint amount = c.amount;
             c.amount = 0;
-            c.beneficiary.transfer(amount);
-            return true;
+            (bool success, ) = c.beneficiary.call{value: amount}("");
+            return success;
         }
     }
 
@@ -712,11 +727,104 @@ Solidityでは、構造体の形で新しい型を定義する方法を提供し
 構造体に自身の型のメンバーを含めることはできませんが、構造体自体をマッピングメンバーの値の型にしたり、構造体にその型の動的サイズの配列を含めることはできます。
 構造体のサイズは有限である必要があるため、この制限は必要です。
 
+<<<<<<< HEAD
 すべての関数で、構造体型がデータロケーション ``storage`` のローカル変数に代入されていることに注目してください。
 これは構造体をコピーするのではなく、参照を保存するだけなので、ローカル変数のメンバーへの代入は実際にステートに書き込まれます。
+=======
+.. _recursive-structs:
+
+A struct whose values can contain other values of the same type, for example as elements of a dynamically-sized array member, is called *recursive*.
+In storage, the data of a nested struct lives inside the struct that contains it (cf. :ref:`storage layout <storage-hashed-encoding>`), and copying to a struct overwrites everything nested in it.
+See :ref:`copying-recursive-structs` for what that means when one of the two structs in a copy is nested in the other.
+
+Note how in all the functions, a struct type is assigned to a local variable
+with data location ``storage``.
+This does not copy the struct but only stores a reference so that assignments to
+members of the local variable actually write to the state.
+>>>>>>> english/develop
 
 もちろん、 ``campaigns[campaignID].amount = 0`` のようにローカル変数に代入せずに、構造体のメンバーに直接アクセスすることもできます。
 
 .. note::
+<<<<<<< HEAD
 
     Solidity 0.7.0までは、ストレージのみの型（マッピングなど）のメンバーを含むメモリ構造が許可されており、上の例の ``campaigns[campaignID] = Campaign(beneficiary, goal, 0, 0)`` のような代入が機能し、それらのメンバーを静かにスキップしていました。
+=======
+    Until Solidity 0.7.0, memory-structs containing members of storage-only types (e.g. mappings)
+    were allowed and assignments like ``campaigns[campaignID] = Campaign(beneficiary, goal, 0, 0)``
+    in the example above would work and just silently skip those members.
+
+.. _copying-recursive-structs:
+
+Copying Recursive Storage Structs
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A :ref:`recursive struct <recursive-structs>` is only valid in Solidity if it contains its own type through a dynamically-sized array or a mapping.
+
+If it is recursive through a mapping, it cannot be copied at all and the compiler rejects the attempt, as mappings themselves cannot be copied.
+
+A struct that is recursive through a dynamically-sized array can be copied.
+Such a struct can contain other structs of the same type: the elements of its array, the elements of their arrays, and so on.
+For example, ``root`` in the contract below contains ``root.children[0]``.
+Special rules apply when such a struct is copied from storage to storage and either the source or the target of the copy contains the other:
+
+* If the target contains the source, as in ``root = root.children[0]``, the copy is supported.
+  The target receives the value that the source had before the copy.
+* If the source contains the target, as in ``root.children[0] = root``, the copy is not supported.
+  Its behavior is undefined: it may revert and should be avoided.
+
+.. code-block:: solidity
+
+    // SPDX-License-Identifier: GPL-3.0
+    pragma solidity >=0.8.39;
+
+    contract Tree {
+        // Recursive through a dynamically-sized array: can be copied.
+        struct Node {
+            uint value;
+            Node[] children;
+        }
+
+        // Recursive through a mapping: contains a mapping and can therefore
+        // not be copied. The compiler rejects assignments to variables of this type.
+        struct Registry {
+            uint value;
+            mapping(uint => Registry) entries;
+        }
+
+        Node root;
+
+        function copyFromNested() public {
+            root.value = 1;
+            root.children.push();
+            root.children[0].value = 2;
+            // The target (root) contains the source (root.children[0]): supported.
+            root = root.children[0];
+            // Now root.value is 2 and root.children is empty.
+        }
+
+        function copyOntoNested() public {
+            root.children.push();
+            // The source (root) contains the target (root.children[0]): not supported.
+            // Its behavior is undefined; avoid this.
+            root.children[0] = root;
+        }
+    }
+
+If the target contains the source, the copy behaves as if a snapshot of the source were taken before the target is modified.
+Writing to the target directly would overwrite parts of the source before they have been read.
+
+Whether the target contains the source is checked at runtime by comparing storage locations.
+The check is part of every copy of a recursive struct from storage to storage, even if neither struct contains the other.
+Its gas cost grows with the number of structs that the target contains.
+
+.. warning::
+    Avoid copies in which the source contains the target.
+    If the target is part of the source, writing to the target adds to the data that still has to be copied.
+    The behavior of such a copy is undefined and it may revert.
+    Besides assignments such as ``root.children[0] = root``, an example is ``root.children.push(root)``.
+    ``push`` copies its argument to a new element of ``root.children``, which ``root`` contains.
+
+Assignments from ``memory`` to ``memory`` do not copy the data but only a reference to it.
+For them, it therefore does not matter whether the source contains the target or the target contains the source.
+>>>>>>> english/develop

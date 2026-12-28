@@ -21,8 +21,13 @@
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
+<<<<<<< HEAD
     pragma solidity >=0.7.0 <0.9.0;
     /// @title 委任による投票
+=======
+    pragma solidity >=0.7.0 <0.10.0;
+    /// @title Voting with delegation.
+>>>>>>> english/develop
     contract Ballot {
         // 新しい複合型を宣言し、後で変数に使用します。
         // 一人の投票者を表します。
